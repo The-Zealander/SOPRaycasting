@@ -21,6 +21,7 @@ player_x = (SCREEN_WIDTH / 2) / 2
 player_y = (SCREEN_WIDTH / 2) / 2
 player_angle = math.pi
 
+# map, # for block, space for no wall
 MAP = (
     '########'
     '# #    #'
@@ -34,7 +35,7 @@ MAP = (
 
 win = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
-pygame.display.set_caption("Raycasting by Network Skeleton")
+pygame.display.set_caption("Raycasting DEMO")
 
 clock = pygame.time.Clock()
 
