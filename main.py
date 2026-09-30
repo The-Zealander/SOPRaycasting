@@ -1,3 +1,6 @@
+#TODO create stopwatch til calc af ftf times sammenligned med ray antal.
+#TODO in game settings, med ray slider.
+
 import pygame  # game library: window, drawing, keyboard input
 import sys     # used to exit the program cleanly
 import math    # sin, cos and pi for angles
@@ -13,9 +16,11 @@ TILE_SIZE = ((SCREEN_WIDTH / 2) / MAP_SIZE)    # pixel size of one tile on the m
 MAX_DEPTH = int(MAP_SIZE * TILE_SIZE)          # furthest distance a ray will travel before giving up
 FOV = math.pi / 3                              # field of view: pi/3 radians = 60 degrees
 HALF_FOV = FOV / 2                             # 30 degrees to each side of where the player looks
-CASTED_RAYS = 120                              # how many rays we shoot per frame (= how many wall slices we draw)
+CASTED_RAYS = 16                              # how many rays we shoot per frame (= how many wall slices we draw)
 STEP_ANGLE = FOV / CASTED_RAYS                 # angle between two neighbouring rays
 SCALE = (SCREEN_WIDTH / 2) / CASTED_RAYS       # pixel width of each wall slice in the 3D view (480 / 120 = 4)
+speed = 2
+FPS = 60
 
 # player starts in the middle of the minimap, looking in direction pi
 player_x = (SCREEN_WIDTH / 2) / 2
@@ -203,18 +208,18 @@ while True:
     # up/down arrows move 5 pixels forward/backward in the direction the player faces
     if keys[pygame.K_UP]:
         forward = True
-        player_x += -math.sin(player_angle) * 5
-        player_y += math.cos(player_angle) * 5
+        player_x += -math.sin(player_angle) * speed
+        player_y += math.cos(player_angle) * speed
     if keys[pygame.K_DOWN]:
         forward = False
-        player_x -= -math.sin(player_angle) * 5
-        player_y -= math.cos(player_angle) * 5
+        player_x -= -math.sin(player_angle) * speed
+        player_y -= math.cos(player_angle) * speed
 
-    clock.tick(30)  # wait so the game runs at max 30 frames per second
+    clock.tick(FPS)  # wait so the game runs at max 30 frames per second
 
     # show the current FPS in the top-left corner
     fps = str(int(clock.get_fps()))
-    font = pygame.font.SysFont('Monospace Regular', 30)
+    font = pygame.font.SysFont('Monospace', 30)
     textsurface = font.render(fps, False, (white))
     win.blit(textsurface, (0, 0))
     pygame.display.flip()  # show everything we drew this frame on screen
